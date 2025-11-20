@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Logs
+logs/
+*.log
+*.tmp
+
+# Environment files
+.env
+*.env
+
+# Docker
+*.pid
+*.seed
+docker-compose.override.yml
+
+# Build outputs
+dist/
+build/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

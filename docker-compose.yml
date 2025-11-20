@@ -1,0 +1,34 @@
+services:
+  clientes:
+    build: ./clientes-service
+    container_name: clientes
+    ports:
+      - "3001:3001"
+    networks:
+      - appnet
+
+  productos:
+    build: ./productos-service
+    container_name: productos
+    ports:
+      - "3002:3002"
+    networks:
+      - appnet
+
+  ventas:
+    build: ./ventas-service
+    container_name: ventas
+    ports:
+      - "3003:3003"
+    environment:
+      - CLIENTS_URL=http://clientes:3001
+      - PRODUCTS_URL=http://productos:3002
+    depends_on:
+      - clientes
+      - productos
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
